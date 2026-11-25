@@ -1,0 +1,30 @@
+.page { padding: 28rpx; }
+.balance-card {
+  background: linear-gradient(135deg, #323233 0%, #545456 100%);
+  border-radius: 16rpx;
+  padding: 48rpx 36rpx;
+  color: #fff;
+  margin-bottom: 32rpx;
+}
+.balance-label { font-size: 26rpx; opacity: 0.8; display: block; margin-bottom: 12rpx; }
+.balance-amount { font-size: 56rpx; font-weight: 700; display: block; margin-bottom: 32rpx; }
+.balance-actions { display: flex; gap: 20rpx; }
+.balance-btn {
+  flex: 1; text-align: center; padding: 18rpx 0; border-radius: 10rpx;
+  font-size: 28rpx; font-weight: 500; background: rgba(255,255,255,0.2);
+}
+.btn-outline { background: transparent; border: 1rpx solid rgba(255,255,255,0.5); }
+.section-title { font-size: 30rpx; font-weight: 600; color: #1a1a1a; margin-bottom: 20rpx; }
+.log-list { background: #fff; border-radius: 14rpx; box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); }
+.log-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 28rpx 30rpx; border-bottom: 1rpx solid #f5f5f5;
+}
+.log-item:last-child { border-bottom: none; }
+.log-desc { font-size: 28rpx; color: #323233; display: block; }
+.log-time { font-size: 22rpx; color: #969799; display: block; margin-top: 6rpx; }
+.log-amount { font-size: 30rpx; font-weight: 600; flex-shrink: 0; }
+.log-amount.income { color: #2ea44f; }
+.log-amount.expense { color: #ee0a24; }
+.load-more, .no-more { text-align: center; padding: 24rpx; font-size: 24rpx; color: #969799; }
+.empty { text-align: center; padding: 120rpx 0; color: #969799; font-size: 28rpx; }

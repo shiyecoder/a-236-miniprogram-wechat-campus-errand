@@ -1,0 +1,100 @@
+<view class="page" wx:if="{{order}}">
+  <view class="status-bar">
+    <text class="status-text status-{{order.status}}">{{order.statusName}}</text>
+  </view>
+
+  <view class="detail-card">
+    <view class="info-row">
+      <text class="info-label">订单编号</text>
+      <text class="info-value">{{order.orderNo}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">订单金额</text>
+      <text class="info-value amount">¥{{order.amount}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.taskTitle}}">
+      <text class="info-label">关联任务</text>
+      <text class="info-value link" bindtap="goTask">{{order.taskTitle}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.userNickname}}">
+      <text class="info-label">发布者</text>
+      <text class="info-value">{{order.userNickname}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.accepterNickname}}">
+      <text class="info-label">接单人</text>
+      <text class="info-value">{{order.accepterNickname}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.payTime}}">
+      <text class="info-label">支付时间</text>
+      <text class="info-value">{{order.payTime}}</text>
+    </view>
+    <view class="info-row" wx:if="{{order.completeTime}}">
+      <text class="info-label">完成时间</text>
+      <text class="info-value">{{order.completeTime}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">创建时间</text>
+      <text class="info-value">{{order.createTime}}</text>
+    </view>
+  </view>
+
+  <!-- 核销码区域 - 发布者查看 (进行中状态) -->
+  <view class="verify-card" wx:if="{{order.status == 1 && currentUserId == order.userId && order.verifyCode}}">
+    <text class="verify-title">核销码</text>
+    <text class="verify-code">{{order.verifyCode}}</text>
+    <text class="verify-hint">请将此核销码出示给跑腿员完成订单</text>
+  </view>
+
+  <!-- 完成凭证照片 -->
+  <view class="photo-card" wx:if="{{order.completePhoto}}">
+    <text class="photo-title">完成凭证</text>
+    <image class="photo-img" src="{{order.completePhoto}}" mode="widthFix" bindtap="previewPhoto" />
+  </view>
+
+  <!-- 订单状态时间线 -->
+  <view class="timeline-card">
+    <view class="timeline-title">订单进度</view>
+    <view class="timeline-item done">
+      <view class="tl-dot"></view>
+      <view class="tl-content">
+        <text class="tl-text">订单创建(已支付)</text>
+        <text class="tl-time">{{order.createTime}}</text>
+      </view>
+    </view>
+    <view class="timeline-item {{order.status >= 2 ? 'done' : ''}}">
+      <view class="tl-dot"></view>
+      <view class="tl-content">
+        <text class="tl-text">已完成</text>
+        <text class="tl-time" wx:if="{{order.completeTime}}">{{order.completeTime}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部操作栏 -->
+  <view class="action-bar" wx:if="{{order.status == 1 || (order.status == 2 && !hasEvaluated && currentUserId == order.userId)}}">
+    <!-- 进行中 - 接单人核销/拍照 -->
+    <block wx:if="{{order.status == 1 && currentUserId == order.accepterId}}">
+      <view class="btn btn-outline" bindtap="openCodeModal">输入核销码</view>
+      <view class="btn btn-primary" bindtap="uploadPhoto">拍照完成</view>
+    </block>
+
+    <!-- 进行中 - 发布者查看位置 -->
+    <view class="btn btn-outline" bindtap="goLocation"
+          wx:if="{{order.status == 1 && currentUserId == order.userId}}">查看跑腿员位置</view>
+
+    <!-- 已完成 - 发布者评价 -->
+    <view class="btn btn-primary" bindtap="goEvaluate"
+          wx:if="{{order.status == 2 && !hasEvaluated && currentUserId == order.userId}}">评价订单</view>
+  </view>
+</view>
+
+<!-- 核销码输入弹窗 -->
+<view class="modal-mask" wx:if="{{showCodeModal}}" bindtap="closeCodeModal">
+  <view class="modal-content" catchtap="">
+    <text class="modal-title">输入核销码</text>
+    <text class="modal-hint">请让客户出示核销码</text>
+    <input class="modal-input" type="number" maxlength="6" placeholder="请输入6位核销码"
+           bindinput="onCodeInput" focus="{{showCodeModal}}" />
+    <view class="modal-btn" bindtap="confirmCode">确认核销</view>
+  </view>
+</view>

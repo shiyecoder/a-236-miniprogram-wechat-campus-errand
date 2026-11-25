@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.errand.mapper.EvaluationMapper">
+    <resultMap id="BaseResultMap" type="com.campus.errand.entity.Evaluation">
+        <id column="id" property="id"/>
+        <result column="order_id" property="orderId"/>
+        <result column="task_id" property="taskId"/>
+        <result column="user_id" property="userId"/>
+        <result column="accepter_id" property="accepterId"/>
+        <result column="score" property="score"/>
+        <result column="content" property="content"/>
+        <result column="create_time" property="createTime"/>
+        <result column="user_nickname" property="userNickname"/>
+        <result column="accepter_nickname" property="accepterNickname"/>
+        <result column="task_title" property="taskTitle"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT e.*, u.nickname as user_nickname, wu.nickname as accepter_nickname, t.title as task_title
+        FROM evaluation e
+        LEFT JOIN sys_user u ON e.user_id = u.id
+        LEFT JOIN sys_user wu ON e.accepter_id = wu.id
+        LEFT JOIN task t ON e.task_id = t.id
+        <where>
+            <if test="content != null and content != ''">
+                AND e.content LIKE CONCAT('%', #{content}, '%')
+            </if>
+            <if test="score != null">
+                AND e.score = #{score}
+            </if>
+        </where>
+        ORDER BY e.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM evaluation e
+        <where>
+            <if test="content != null and content != ''">
+                AND e.content LIKE CONCAT('%', #{content}, '%')
+            </if>
+            <if test="score != null">
+                AND e.score = #{score}
+            </if>
+        </where>
+    </select>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT e.*, u.nickname as user_nickname, wu.nickname as accepter_nickname, t.title as task_title
+        FROM evaluation e
+        LEFT JOIN sys_user u ON e.user_id = u.id
+        LEFT JOIN sys_user wu ON e.accepter_id = wu.id
+        LEFT JOIN task t ON e.task_id = t.id
+        WHERE e.id = #{id}
+    </select>
+
+    <select id="selectByOrderId" resultMap="BaseResultMap">
+        SELECT e.*, u.nickname as user_nickname, wu.nickname as accepter_nickname, t.title as task_title
+        FROM evaluation e
+        LEFT JOIN sys_user u ON e.user_id = u.id
+        LEFT JOIN sys_user wu ON e.accepter_id = wu.id
+        LEFT JOIN task t ON e.task_id = t.id
+        WHERE e.order_id = #{orderId}
+    </select>
+
+    <select id="selectByUserId" resultMap="BaseResultMap">
+        SELECT e.*, u.nickname as user_nickname, wu.nickname as accepter_nickname, t.title as task_title
+        FROM evaluation e
+        LEFT JOIN sys_user u ON e.user_id = u.id
+        LEFT JOIN sys_user wu ON e.accepter_id = wu.id
+        LEFT JOIN task t ON e.task_id = t.id
+        WHERE e.user_id = #{userId}
+        ORDER BY e.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countByUserId" resultType="long">
+        SELECT COUNT(*) FROM evaluation WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO evaluation (order_id, task_id, user_id, accepter_id, score, content)
+        VALUES (#{orderId}, #{taskId}, #{userId}, #{accepterId}, #{score}, #{content})
+    </insert>
+</mapper>

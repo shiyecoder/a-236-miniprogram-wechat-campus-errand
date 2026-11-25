@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="page-header">
+    <text class="page-title">我的订单</text>
+  </view>
+
+  <block wx:if="{{isLogin}}">
+    <view class="order-list" wx:if="{{list.length}}">
+      <view class="order-card" wx:for="{{list}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="order-top">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="order-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <view class="order-mid">
+          <text class="order-task">{{item.taskTitle || '跑腿任务'}}</text>
+        </view>
+        <view class="order-bottom">
+          <text class="order-amount">¥{{item.amount}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="empty" wx:else>暂无订单</view>
+  </block>
+
+  <view class="not-login" wx:else>
+    <text class="not-login-text">登录后查看订单</text>
+    <view class="not-login-btn" bindtap="goLogin">去登录</view>
+  </view>
+</view>

@@ -1,0 +1,102 @@
+.page {
+  padding: 0 28rpx 28rpx;
+}
+
+/* Tab 栏 */
+.tab-bar {
+  display: flex;
+  background: #fff;
+  margin: 0 -28rpx;
+  padding: 0 28rpx;
+  margin-bottom: 28rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  font-size: 28rpx;
+  color: #969799;
+  position: relative;
+}
+.tab-item.active {
+  color: #323233;
+  font-weight: 600;
+}
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 4rpx;
+  border-radius: 2rpx;
+  background: #323233;
+}
+
+/* 任务卡片 */
+.task-card {
+  background: #fff;
+  border-radius: 14rpx;
+  padding: 28rpx 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.task-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 18rpx;
+}
+.task-title {
+  font-size: 30rpx;
+  font-weight: 500;
+  color: #1a1a1a;
+  flex: 1;
+  margin-right: 20rpx;
+}
+.task-reward {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #e6860a;
+  flex-shrink: 0;
+}
+.task-card-mid {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.task-type-tag {
+  font-size: 22rpx;
+  color: #646566;
+  background: #f5f5f5;
+  padding: 6rpx 16rpx;
+  border-radius: 6rpx;
+}
+.task-status {
+  font-size: 22rpx;
+  font-weight: 500;
+}
+.status-0 { color: #e6860a; }
+.status-1 { color: #3a8ee6; }
+.status-2 { color: #3a8ee6; }
+.status-3 { color: #2ea44f; }
+.status-4 { color: #b0b0b0; }
+
+.task-card-bottom {
+  margin-top: 14rpx;
+  padding-top: 14rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+.task-accepter,
+.task-publisher {
+  font-size: 24rpx;
+  color: #969799;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #969799;
+  font-size: 28rpx;
+}

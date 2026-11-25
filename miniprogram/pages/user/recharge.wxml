@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="form-card">
+    <view class="form-title">充值金额</view>
+    <view class="quick-grid">
+      <view class="quick-item {{amount == item ? 'active' : ''}}" wx:for="{{quickAmounts}}" wx:key="*this"
+            bindtap="selectAmount" data-amount="{{item}}">¥{{item}}</view>
+    </view>
+    <view class="input-group">
+      <text class="input-prefix">¥</text>
+      <input class="input-field" type="digit" placeholder="其他金额" value="{{amount}}" bindinput="onAmountInput" />
+    </view>
+  </view>
+  <view class="form-card">
+    <view class="form-title">支付密码</view>
+    <input class="pwd-input" type="password" maxlength="6" placeholder="请输入6位支付密码" bindinput="onPwdInput" />
+  </view>
+  <view class="submit-btn" bindtap="submit">确认充值</view>
+</view>

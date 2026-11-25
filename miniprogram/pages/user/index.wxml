@@ -1,0 +1,56 @@
+<view class="page">
+  <view class="profile-section">
+    <view class="profile-card">
+      <view class="profile-avatar">
+        <image class="avatar-img" src="{{userInfo.avatar}}" mode="aspectFill" wx:if="{{userInfo.avatar}}" />
+        <view class="avatar-placeholder" wx:else>
+          <view class="placeholder-circle"></view>
+          <view class="placeholder-body"></view>
+        </view>
+      </view>
+      <view class="profile-info">
+        <text class="profile-name">{{isLogin ? userInfo.nickname : '未登录'}}</text>
+        <navigator url="/pages/user/login" class="login-link" wx:if="{{!isLogin}}">点击登录</navigator>
+        <text class="user-type" wx:if="{{isLogin}}">{{userInfo.phone || ''}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goWallet">
+      <text class="menu-text">我的钱包</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goMyTask">
+      <text class="menu-text">我的任务</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goOrderList">
+      <text class="menu-text">我的订单</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goMyEvaluation">
+      <text class="menu-text">我的评价</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-item" bindtap="goPublish">
+      <text class="menu-text">发布任务</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goTaskList">
+      <text class="menu-text">任务大厅</text>
+      <text class="menu-arrow">></text>
+    </view>
+    <view class="menu-item" bindtap="goPayPwd">
+      <text class="menu-text">支付密码设置</text>
+      <text class="menu-arrow">></text>
+    </view>
+  </view>
+
+  <view class="logout-section" wx:if="{{isLogin}}">
+    <view class="logout-btn" bindtap="handleLogout">退出登录</view>
+  </view>
+</view>

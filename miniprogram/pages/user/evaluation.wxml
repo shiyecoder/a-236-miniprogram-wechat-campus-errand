@@ -1,0 +1,18 @@
+<view class="page">
+  <view class="eval-list" wx:if="{{list.length}}">
+    <view class="eval-card" wx:for="{{list}}" wx:key="id">
+      <view class="eval-top">
+        <text class="eval-task">{{item.taskTitle || '跑腿任务'}}</text>
+        <view class="eval-stars">
+          <text class="star active" wx:for="{{item.score}}" wx:for-item="s" wx:key="*this">★</text>
+        </view>
+      </view>
+      <text class="eval-content">{{item.content}}</text>
+      <view class="eval-bottom">
+        <text class="eval-runner">跑腿员：{{item.accepterNickname}}</text>
+        <text class="eval-time">{{item.createTime}}</text>
+      </view>
+    </view>
+  </view>
+  <view class="empty" wx:else>暂无评价</view>
+</view>

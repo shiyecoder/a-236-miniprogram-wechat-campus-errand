@@ -1,0 +1,15 @@
+<view class="page">
+  <view class="form-card">
+    <view class="form-title">提现金额</view>
+    <view class="balance-hint">可提现余额：¥{{balance}} <text class="all-btn" bindtap="withdrawAll">全部提现</text></view>
+    <view class="input-group">
+      <text class="input-prefix">¥</text>
+      <input class="input-field" type="digit" placeholder="请输入提现金额" value="{{amount}}" bindinput="onAmountInput" />
+    </view>
+  </view>
+  <view class="form-card">
+    <view class="form-title">支付密码</view>
+    <input class="pwd-input" type="password" maxlength="6" placeholder="请输入6位支付密码" bindinput="onPwdInput" />
+  </view>
+  <view class="submit-btn" bindtap="submit">确认提现</view>
+</view>

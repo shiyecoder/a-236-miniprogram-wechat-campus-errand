@@ -1,0 +1,68 @@
+<view class="page" wx:if="{{task}}">
+  <view class="status-bar">
+    <text class="status-text status-{{task.status}}">{{task.statusName}}</text>
+    <text class="type-tag">{{task.typeName}}</text>
+  </view>
+
+  <view class="detail-card">
+    <text class="task-title">{{task.title}}</text>
+    <text class="task-desc" wx:if="{{task.description}}">{{task.description}}</text>
+    <view class="info-row">
+      <text class="info-label">酬金</text>
+      <text class="info-value reward">¥{{task.reward}}</text>
+    </view>
+    <view class="info-row addr-row" wx:if="{{task.pickupAddress}}" bindtap="openMap" data-type="pickup">
+      <text class="info-label">取件地址</text>
+      <view class="addr-value">
+        <text class="info-value">{{task.pickupAddress}}</text>
+        <text class="addr-icon" wx:if="{{task.pickupLatitude}}">📍</text>
+      </view>
+    </view>
+    <view class="info-row addr-row" wx:if="{{task.deliveryAddress}}" bindtap="openMap" data-type="delivery">
+      <text class="info-label">送达地址</text>
+      <view class="addr-value">
+        <text class="info-value">{{task.deliveryAddress}}</text>
+        <text class="addr-icon" wx:if="{{task.deliveryLatitude}}">📍</text>
+      </view>
+    </view>
+    <view class="info-row" wx:if="{{task.userNickname}}">
+      <text class="info-label">发布者</text>
+      <text class="info-value">{{task.userNickname}}</text>
+    </view>
+    <view class="info-row" wx:if="{{task.accepterNickname}}">
+      <text class="info-label">接单人</text>
+      <text class="info-value">{{task.accepterNickname}}</text>
+    </view>
+    <view class="info-row">
+      <text class="info-label">发布时间</text>
+      <text class="info-value">{{task.createTime}}</text>
+    </view>
+  </view>
+
+  <!-- 已完成/已取消提示 -->
+  <view class="result-bar" wx:if="{{task.status == 3}}">
+    <text class="result-icon">✓</text>
+    <text class="result-text">任务已完成</text>
+  </view>
+  <view class="result-bar cancel" wx:if="{{task.status == 4}}">
+    <text class="result-icon">✕</text>
+    <text class="result-text">任务已取消</text>
+  </view>
+
+  <!-- 操作栏 -->
+  <view class="action-bar" wx:if="{{task.status == 0 || task.status == 2}}">
+    <!-- 待接单 -->
+    <block wx:if="{{task.status == 0}}">
+      <view class="btn btn-cancel" bindtap="handleCancel"
+            wx:if="{{currentUserId && currentUserId == task.userId}}">取消任务</view>
+      <view class="btn btn-accept" bindtap="handleAccept"
+            wx:if="{{!currentUserId || currentUserId != task.userId}}">立即接单</view>
+    </block>
+    <!-- 进行中 - 查看订单 -->
+    <block wx:if="{{task.status == 2}}">
+      <view class="btn btn-cancel" bindtap="handleCancel"
+            wx:if="{{currentUserId && currentUserId == task.userId}}">取消任务</view>
+      <view class="btn btn-primary" bindtap="goOrder">查看订单</view>
+    </block>
+  </view>
+</view>

@@ -1,0 +1,65 @@
+{
+  "requiredPrivateInfos": ["chooseLocation"],
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于选择取件和送达地址"
+    }
+  },
+  "pages": [
+    "pages/index/index",
+    "pages/task/list",
+    "pages/task/publish",
+    "pages/task/detail",
+    "pages/task/mytask",
+    "pages/order/list",
+    "pages/order/detail",
+    "pages/order/evaluate",
+    "pages/order/location",
+    "pages/user/index",
+    "pages/user/login",
+    "pages/user/register",
+    "pages/user/evaluation",
+    "pages/user/wallet",
+    "pages/user/recharge",
+    "pages/user/withdraw",
+    "pages/user/paypwd"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "校园跑腿",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#323233",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/task/list",
+        "text": "任务大厅",
+        "iconPath": "images/tab-task.png",
+        "selectedIconPath": "images/tab-task-active.png"
+      },
+      {
+        "pagePath": "pages/order/list",
+        "text": "订单",
+        "iconPath": "images/tab-order.png",
+        "selectedIconPath": "images/tab-order-active.png"
+      },
+      {
+        "pagePath": "pages/user/index",
+        "text": "我的",
+        "iconPath": "images/tab-user.png",
+        "selectedIconPath": "images/tab-user-active.png"
+      }
+    ]
+  }
+}

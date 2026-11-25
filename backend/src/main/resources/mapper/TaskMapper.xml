@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.errand.mapper.TaskMapper">
+    <resultMap id="BaseResultMap" type="com.campus.errand.entity.Task">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="title" property="title"/>
+        <result column="description" property="description"/>
+        <result column="task_type" property="taskType"/>
+        <result column="reward" property="reward"/>
+        <result column="pickup_address" property="pickupAddress"/>
+        <result column="pickup_latitude" property="pickupLatitude"/>
+        <result column="pickup_longitude" property="pickupLongitude"/>
+        <result column="delivery_address" property="deliveryAddress"/>
+        <result column="delivery_latitude" property="deliveryLatitude"/>
+        <result column="delivery_longitude" property="deliveryLongitude"/>
+        <result column="status" property="status"/>
+        <result column="accepter_id" property="accepterId"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="accept_time" property="acceptTime"/>
+        <result column="complete_time" property="completeTime"/>
+        <result column="user_nickname" property="userNickname"/>
+        <result column="accepter_nickname" property="accepterNickname"/>
+    </resultMap>
+
+    <select id="selectList" resultMap="BaseResultMap">
+        SELECT t.*, u.nickname as user_nickname, wu.nickname as accepter_nickname
+        FROM task t
+        LEFT JOIN sys_user u ON t.user_id = u.id
+        LEFT JOIN sys_user wu ON t.accepter_id = wu.id
+        <where>
+            <if test="title != null and title != ''">
+                AND t.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="taskType != null and taskType != ''">
+                AND t.task_type = #{taskType}
+            </if>
+            <if test="status != null">
+                AND t.status = #{status}
+            </if>
+            <if test="userId != null">
+                AND t.user_id = #{userId}
+            </if>
+            <if test="accepterId != null">
+                AND t.accepter_id = #{accepterId}
+            </if>
+        </where>
+        ORDER BY t.create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countList" resultType="long">
+        SELECT COUNT(*) FROM task t
+        <where>
+            <if test="title != null and title != ''">
+                AND t.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="taskType != null and taskType != ''">
+                AND t.task_type = #{taskType}
+            </if>
+            <if test="status != null">
+                AND t.status = #{status}
+            </if>
+            <if test="userId != null">
+                AND t.user_id = #{userId}
+            </if>
+            <if test="accepterId != null">
+                AND t.accepter_id = #{accepterId}
+            </if>
+        </where>
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO task (user_id, title, description, task_type, reward, pickup_address, pickup_latitude, pickup_longitude, delivery_address, delivery_latitude, delivery_longitude, status)
+        VALUES (#{userId}, #{title}, #{description}, #{taskType}, #{reward}, #{pickupAddress}, #{pickupLatitude}, #{pickupLongitude}, #{deliveryAddress}, #{deliveryLatitude}, #{deliveryLongitude}, 0)
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT t.*, u.nickname as user_nickname, wu.nickname as accepter_nickname
+        FROM task t
+        LEFT JOIN sys_user u ON t.user_id = u.id
+        LEFT JOIN sys_user wu ON t.accepter_id = wu.id
+        WHERE t.id = #{id}
+    </select>
+
+    <update id="updateStatus">
+        UPDATE task SET status = #{status}
+        <if test="accepterId != null">, accepter_id = #{accepterId}</if>
+        <if test="acceptTime != null">, accept_time = #{acceptTime}</if>
+        <if test="completeTime != null">, complete_time = #{completeTime}</if>
+        WHERE id = #{id}
+    </update>
+</mapper>

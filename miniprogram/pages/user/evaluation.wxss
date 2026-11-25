@@ -1,0 +1,14 @@
+.page { padding: 28rpx; }
+.eval-card {
+  background: #fff; border-radius: 14rpx; padding: 28rpx 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); margin-bottom: 20rpx;
+}
+.eval-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16rpx; }
+.eval-task { font-size: 28rpx; font-weight: 500; color: #1a1a1a; }
+.eval-stars { display: flex; }
+.star.active { color: #f7ba2a; font-size: 28rpx; }
+.eval-content { font-size: 26rpx; color: #646566; line-height: 1.6; display: block; margin-bottom: 16rpx; }
+.eval-bottom { display: flex; justify-content: space-between; }
+.eval-runner { font-size: 22rpx; color: #969799; }
+.eval-time { font-size: 22rpx; color: #c8c9cc; }
+.empty { text-align: center; padding: 120rpx 0; color: #969799; font-size: 28rpx; }

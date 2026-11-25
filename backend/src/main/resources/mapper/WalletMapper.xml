@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.errand.mapper.WalletMapper">
+    <resultMap id="WalletResultMap" type="com.campus.errand.entity.UserWallet">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="balance" property="balance"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_time" property="updateTime"/>
+    </resultMap>
+
+    <resultMap id="LogResultMap" type="com.campus.errand.entity.WalletLog">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="type" property="type"/>
+        <result column="amount" property="amount"/>
+        <result column="balance_after" property="balanceAfter"/>
+        <result column="description" property="description"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByUserId" resultMap="WalletResultMap">
+        SELECT * FROM user_wallet WHERE user_id = #{userId}
+    </select>
+
+    <insert id="insertWallet" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user_wallet (user_id, balance) VALUES (#{userId}, #{balance})
+    </insert>
+
+    <update id="updateBalance">
+        UPDATE user_wallet SET balance = #{balance} WHERE user_id = #{userId}
+    </update>
+
+    <insert id="insertLog" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO wallet_log (user_id, type, amount, balance_after, description)
+        VALUES (#{userId}, #{type}, #{amount}, #{balanceAfter}, #{description})
+    </insert>
+
+    <select id="selectLogList" resultMap="LogResultMap">
+        SELECT * FROM wallet_log WHERE user_id = #{userId}
+        ORDER BY create_time DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+
+    <select id="countLogList" resultType="long">
+        SELECT COUNT(*) FROM wallet_log WHERE user_id = #{userId}
+    </select>
+</mapper>

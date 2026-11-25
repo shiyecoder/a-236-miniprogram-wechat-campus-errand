@@ -1,0 +1,25 @@
+<view class="auth-page">
+  <image class="auth-bg" src="/images/campus-bg.png" mode="aspectFill" />
+  <view class="auth-overlay"></view>
+
+  <view class="auth-content">
+    <view class="auth-header">
+      <text class="auth-title">校园跑腿</text>
+      <text class="auth-sub">登录后可发布和管理任务</text>
+    </view>
+
+    <view class="auth-card">
+      <view class="form-group">
+        <input class="form-input" placeholder="用户名" value="{{username}}" bindinput="onUsername" />
+      </view>
+      <view class="form-group">
+        <input class="form-input" type="password" placeholder="密码" value="{{password}}" bindinput="onPassword" />
+      </view>
+      <button class="auth-btn" bindtap="login">登录</button>
+    </view>
+
+    <view class="auth-footer">
+      <navigator url="/pages/user/register" class="auth-link">没有账号？去注册</navigator>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,26 @@
+<view class="page">
+  <view class="balance-card">
+    <text class="balance-label">账户余额(元)</text>
+    <text class="balance-amount">{{balance}}</text>
+    <view class="balance-actions">
+      <view class="balance-btn" bindtap="goRecharge">充值</view>
+      <view class="balance-btn btn-outline" bindtap="goWithdraw">提现</view>
+    </view>
+  </view>
+
+  <view class="section-title">交易记录</view>
+  <view class="log-list" wx:if="{{logs.length}}">
+    <view class="log-item" wx:for="{{logs}}" wx:key="id">
+      <view class="log-left">
+        <text class="log-desc">{{item.description}}</text>
+        <text class="log-time">{{item.createTime}}</text>
+      </view>
+      <text class="log-amount {{item.type == 1 || item.type == 4 || item.type == 5 ? 'income' : 'expense'}}">
+        {{item.type == 1 || item.type == 4 || item.type == 5 ? '+' : '-'}}{{item.amount}}
+      </text>
+    </view>
+    <view class="load-more" bindtap="loadMore" wx:if="{{!noMore}}">加载更多</view>
+    <view class="no-more" wx:if="{{noMore}}">没有更多了</view>
+  </view>
+  <view class="empty" wx:else>暂无交易记录</view>
+</view>

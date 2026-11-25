@@ -1,0 +1,18 @@
+page {
+  background-color: #f7f8fa;
+  font-size: 28rpx;
+  color: #323233;
+  font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
+}
+
+.container {
+  padding: 24rpx 28rpx;
+  box-sizing: border-box;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #969799;
+  font-size: 28rpx;
+}

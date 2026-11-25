@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="form-card">
+    <view class="form-item" wx:if="{{hasPayPassword}}">
+      <text class="form-label">原支付密码</text>
+      <input class="form-input" type="password" maxlength="6" placeholder="请输入原密码" bindinput="onOldInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">{{hasPayPassword ? '新支付密码' : '设置支付密码'}}</text>
+      <input class="form-input" type="password" maxlength="6" placeholder="请输入6位密码" bindinput="onNewInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">确认密码</text>
+      <input class="form-input" type="password" maxlength="6" placeholder="再次输入密码" bindinput="onConfirmInput" />
+    </view>
+  </view>
+  <view class="submit-btn" bindtap="submit">确认</view>
+</view>

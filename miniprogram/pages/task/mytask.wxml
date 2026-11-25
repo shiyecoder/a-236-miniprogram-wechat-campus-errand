@@ -1,0 +1,53 @@
+<view class="page">
+  <!-- Tab 切换 -->
+  <view class="tab-bar">
+    <view class="tab-item {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+      <text>我发布的</text>
+      <view class="tab-line" wx:if="{{activeTab === 0}}"></view>
+    </view>
+    <view class="tab-item {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+      <text>我接的</text>
+      <view class="tab-line" wx:if="{{activeTab === 1}}"></view>
+    </view>
+  </view>
+
+  <!-- 我发布的任务 -->
+  <view class="task-list" wx:if="{{activeTab === 0}}">
+    <block wx:if="{{publishList.length}}">
+      <view class="task-card" wx:for="{{publishList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="task-card-top">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-reward">¥{{item.reward}}</text>
+        </view>
+        <view class="task-card-mid">
+          <text class="task-type-tag">{{item.taskTypeName}}</text>
+          <text class="task-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <view class="task-card-bottom" wx:if="{{item.accepterNickname}}">
+          <text class="task-accepter">接单人：{{item.accepterNickname}}</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无发布的任务</view>
+  </view>
+
+  <!-- 我接的任务 -->
+  <view class="task-list" wx:if="{{activeTab === 1}}">
+    <block wx:if="{{acceptList.length}}">
+      <view class="task-card" wx:for="{{acceptList}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+        <view class="task-card-top">
+          <text class="task-title">{{item.title}}</text>
+          <text class="task-reward">¥{{item.reward}}</text>
+        </view>
+        <view class="task-card-mid">
+          <text class="task-type-tag">{{item.taskTypeName}}</text>
+          <text class="task-status status-{{item.status}}">{{item.statusName}}</text>
+        </view>
+        <view class="task-card-bottom" wx:if="{{item.userNickname}}">
+          <text class="task-publisher">发布者：{{item.userNickname}}</text>
+        </view>
+      </view>
+    </block>
+    <view class="empty" wx:else>暂无接单的任务</view>
+  </view>
+</view>

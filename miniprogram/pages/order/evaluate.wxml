@@ -1,0 +1,17 @@
+<view class="page">
+  <view class="form-card">
+    <view class="form-title">服务评分</view>
+    <view class="star-row">
+      <view class="star {{score >= item ? 'active' : ''}}" wx:for="{{stars}}" wx:key="*this"
+            bindtap="selectScore" data-score="{{item}}">★</view>
+    </view>
+    <view class="score-text">{{score}}分</view>
+  </view>
+  <view class="form-card">
+    <view class="form-title">评价内容</view>
+    <textarea class="content-input" placeholder="请输入您的评价..." maxlength="200"
+              bindinput="onContentInput" value="{{content}}" />
+    <view class="char-count">{{content.length}}/200</view>
+  </view>
+  <view class="submit-btn" bindtap="submit">提交评价</view>
+</view>

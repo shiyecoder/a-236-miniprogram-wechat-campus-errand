@@ -1,0 +1,99 @@
+.page { padding: 28rpx; padding-bottom: 140rpx; }
+.status-bar { margin-bottom: 20rpx; }
+.status-text { font-size: 26rpx; font-weight: 500; padding: 8rpx 20rpx; border-radius: 8rpx; }
+.status-0 { color: #e6860a; background: #fff3e6; }
+.status-1 { color: #3a8ee6; background: #e8f4fd; }
+.status-2 { color: #2ea44f; background: #e8f8ef; }
+.status-3 { color: #b0b0b0; background: #f5f5f5; }
+.status-4 { color: #b0b0b0; background: #f5f5f5; }
+
+.detail-card {
+  background: #fff; border-radius: 14rpx; padding: 12rpx 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); margin-bottom: 20rpx;
+}
+.info-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 24rpx 0; border-bottom: 1rpx solid #f5f5f5;
+}
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 26rpx; color: #969799; flex-shrink: 0; }
+.info-value { font-size: 28rpx; color: #323233; text-align: right; flex: 1; margin-left: 40rpx; }
+.info-value.amount { font-weight: 600; font-size: 32rpx; color: #e6860a; }
+.info-value.link { color: #3a8ee6; }
+
+/* 核销码 */
+.verify-card {
+  background: #fff; border-radius: 14rpx; padding: 36rpx 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); margin-bottom: 20rpx; text-align: center;
+}
+.verify-title { display: block; font-size: 26rpx; color: #969799; margin-bottom: 16rpx; }
+.verify-code {
+  display: block; font-size: 64rpx; font-weight: 700; color: #323233;
+  letter-spacing: 16rpx; margin-bottom: 16rpx;
+}
+.verify-hint { display: block; font-size: 22rpx; color: #c8c9cc; }
+
+/* 完成凭证 */
+.photo-card {
+  background: #fff; border-radius: 14rpx; padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); margin-bottom: 20rpx;
+}
+.photo-title { display: block; font-size: 26rpx; color: #969799; margin-bottom: 16rpx; }
+.photo-img { width: 100%; border-radius: 10rpx; }
+
+/* 时间线 */
+.timeline-card {
+  background: #fff; border-radius: 14rpx; padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04); margin-bottom: 20rpx;
+}
+.timeline-title { font-size: 28rpx; font-weight: 600; color: #323233; margin-bottom: 24rpx; }
+.timeline-item {
+  display: flex; align-items: flex-start; padding-left: 24rpx;
+  border-left: 2rpx solid #eee; padding-bottom: 28rpx; position: relative;
+}
+.timeline-item:last-child { border-left-color: transparent; padding-bottom: 0; }
+.tl-dot {
+  width: 16rpx; height: 16rpx; border-radius: 50%; background: #ddd;
+  position: absolute; left: -9rpx; top: 6rpx;
+}
+.timeline-item.done .tl-dot { background: #2ea44f; }
+.tl-content { margin-left: 20rpx; }
+.tl-text { font-size: 26rpx; color: #323233; display: block; }
+.tl-time { font-size: 22rpx; color: #c8c9cc; display: block; margin-top: 4rpx; }
+
+/* 底部操作栏 */
+.action-bar {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  display: flex; gap: 20rpx; padding: 20rpx 28rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  background: #fff; box-shadow: 0 -2rpx 12rpx rgba(0,0,0,0.06);
+}
+.btn {
+  flex: 1; text-align: center; padding: 22rpx 0; border-radius: 12rpx;
+  font-size: 28rpx; font-weight: 500;
+}
+.btn-pay { background: #e6860a; color: #fff; }
+.btn-primary { background: #323233; color: #fff; }
+.btn-outline { background: #f5f5f5; color: #323233; }
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center;
+  z-index: 999;
+}
+.modal-content {
+  width: 580rpx; background: #fff; border-radius: 16rpx; padding: 48rpx 40rpx;
+  text-align: center;
+}
+.modal-title { display: block; font-size: 32rpx; font-weight: 600; color: #323233; margin-bottom: 16rpx; }
+.modal-amount { display: block; font-size: 48rpx; font-weight: 700; color: #e6860a; margin-bottom: 32rpx; }
+.modal-hint { display: block; font-size: 26rpx; color: #969799; margin-bottom: 32rpx; }
+.modal-input {
+  border: 1rpx solid #eee; border-radius: 10rpx; padding: 20rpx;
+  font-size: 32rpx; text-align: center; letter-spacing: 8rpx; margin-bottom: 32rpx;
+}
+.modal-btn {
+  padding: 22rpx 0; background: #323233; color: #fff;
+  border-radius: 12rpx; font-size: 28rpx; font-weight: 500;
+}

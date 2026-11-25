@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.errand.mapper.StatisticsMapper">
+    <select id="countUsers" resultType="long">
+        SELECT COUNT(*) FROM sys_user
+    </select>
+
+    <select id="countTasks" resultType="long">
+        SELECT COUNT(*) FROM task
+    </select>
+
+    <select id="countOrders" resultType="long">
+        SELECT COUNT(*) FROM `order`
+    </select>
+
+    <select id="sumOrderAmount" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(amount), 0) FROM `order` WHERE status IN (1, 2)
+    </select>
+
+    <select id="countTasksByType" resultType="map">
+        SELECT task_type as name, COUNT(*) as value FROM task GROUP BY task_type
+    </select>
+
+    <select id="countTasksByStatus" resultType="map">
+        SELECT status as name, COUNT(*) as value FROM task GROUP BY status
+    </select>
+
+    <select id="countOrdersByStatus" resultType="map">
+        SELECT status as name, COUNT(*) as value FROM `order` GROUP BY status
+    </select>
+
+    <select id="countTasksByDay" resultType="map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') as date, COUNT(*) as count
+        FROM task
+        WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
+        ORDER BY date ASC
+    </select>
+
+    <select id="countOrdersByDay" resultType="map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') as date, COUNT(*) as count
+        FROM `order`
+        WHERE create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
+        ORDER BY date ASC
+    </select>
+
+    <select id="sumOrderAmountByDay" resultType="map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m-%d') as date, COALESCE(SUM(amount), 0) as amount
+        FROM `order`
+        WHERE status IN (1, 2) AND create_time >= DATE_SUB(CURDATE(), INTERVAL #{days} DAY)
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m-%d')
+        ORDER BY date ASC
+    </select>
+</mapper>

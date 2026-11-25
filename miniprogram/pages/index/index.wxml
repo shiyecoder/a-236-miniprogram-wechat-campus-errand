@@ -1,0 +1,138 @@
+<view class="page">
+  <!-- 顶部 Banner -->
+  <view class="banner">
+    <image class="banner-bg" src="/images/campus-bg.png" mode="aspectFill" />
+    <view class="banner-mask"></view>
+    <view class="banner-content">
+      <text class="banner-hello">Hi，{{nickname}}</text>
+      <text class="banner-slogan">校园跑腿 · 互助更便捷</text>
+      <view class="banner-btn" bindtap="goPublish">发布任务</view>
+    </view>
+  </view>
+
+  <!-- 数据概览 -->
+  <view class="stats-bar">
+    <view class="stat-item">
+      <text class="stat-num">{{stats.taskCount}}</text>
+      <text class="stat-label">累计任务</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.orderCount}}</text>
+      <text class="stat-label">完成订单</text>
+    </view>
+    <view class="stat-divider"></view>
+    <view class="stat-item">
+      <text class="stat-num">{{stats.userCount}}</text>
+      <text class="stat-label">活跃用户</text>
+    </view>
+  </view>
+
+  <!-- 服务分类 - 2x2 网格 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">服务分类</text>
+    </view>
+    <view class="category-grid">
+      <view class="category-item" bindtap="goTaskByType" data-type="delivery">
+        <view class="cat-icon-wrap cat-blue">
+          <view class="cat-icon-box"></view>
+        </view>
+        <text class="cat-name">代取快递</text>
+        <text class="cat-desc">快递包裹代取</text>
+      </view>
+      <view class="category-item" bindtap="goTaskByType" data-type="express">
+        <view class="cat-icon-wrap cat-orange">
+          <view class="cat-icon-send"></view>
+        </view>
+        <text class="cat-name">代寄快递</text>
+        <text class="cat-desc">快递文件代寄</text>
+      </view>
+      <view class="category-item" bindtap="goTaskByType" data-type="buy">
+        <view class="cat-icon-wrap cat-green">
+          <view class="cat-icon-bag"></view>
+        </view>
+        <text class="cat-name">代购</text>
+        <text class="cat-desc">校内外物品代购</text>
+      </view>
+      <view class="category-item" bindtap="goTaskByType" data-type="other">
+        <view class="cat-icon-wrap cat-purple">
+          <view class="cat-icon-more">
+            <view class="dot"></view><view class="dot"></view><view class="dot"></view>
+          </view>
+        </view>
+        <text class="cat-name">其他</text>
+        <text class="cat-desc">打印排队等</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="action-row">
+    <view class="action-card action-publish" bindtap="goPublish">
+      <view class="action-left">
+        <text class="action-title">我要发布</text>
+        <text class="action-sub">发布跑腿需求，等人来帮忙</text>
+      </view>
+      <view class="action-arrow">></view>
+    </view>
+    <view class="action-card action-order" bindtap="goOrderList">
+      <view class="action-left">
+        <text class="action-title">我的订单</text>
+        <text class="action-sub">查看订单进度和详情</text>
+      </view>
+      <view class="action-arrow">></view>
+    </view>
+  </view>
+
+  <!-- 最新任务 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">最新任务</text>
+      <text class="section-more" bindtap="goTaskList">查看全部 ></text>
+    </view>
+    <view wx:if="{{latestTasks.length}}">
+      <view class="task-row" wx:for="{{latestTasks}}" wx:key="id" bindtap="goTaskDetail" data-id="{{item.id}}">
+        <view class="task-row-left">
+          <text class="task-row-title">{{item.title}}</text>
+          <view class="task-row-tags">
+            <text class="task-tag">{{item.taskTypeName}}</text>
+            <text class="task-status-tag status-{{item.status}}">{{item.statusName}}</text>
+          </view>
+        </view>
+        <text class="task-row-price">¥{{item.reward}}</text>
+      </view>
+    </view>
+    <view class="empty-small" wx:else>暂无任务，快去发布一个吧</view>
+  </view>
+
+  <!-- 底部使用说明 -->
+  <view class="guide-card">
+    <text class="guide-title">如何使用？</text>
+    <view class="guide-steps">
+      <view class="guide-step">
+        <view class="step-num">1</view>
+        <view class="step-info">
+          <text class="step-name">发布任务</text>
+          <text class="step-desc">填写需求和酬金</text>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="step-num">2</view>
+        <view class="step-info">
+          <text class="step-name">等待接单</text>
+          <text class="step-desc">跑腿员主动接单</text>
+        </view>
+      </view>
+      <view class="guide-step">
+        <view class="step-num">3</view>
+        <view class="step-info">
+          <text class="step-name">完成任务</text>
+          <text class="step-desc">确认完成并评价</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+</view>

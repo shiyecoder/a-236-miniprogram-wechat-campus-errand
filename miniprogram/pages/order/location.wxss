@@ -1,0 +1,127 @@
+.page { height: 100vh; display: flex; flex-direction: column; position: relative; }
+.map { width: 100%; flex: 1; }
+
+/* 底部面板 */
+.panel {
+  background: #fff;
+  border-radius: 24rpx 24rpx 0 0;
+  box-shadow: 0 -4rpx 20rpx rgba(0,0,0,0.08);
+  padding: 0 32rpx;
+  padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
+  position: relative;
+  z-index: 10;
+}
+.panel::before {
+  content: '';
+  display: block;
+  width: 60rpx;
+  height: 6rpx;
+  background: #ddd;
+  border-radius: 3rpx;
+  margin: 16rpx auto 20rpx;
+}
+
+/* 骑手信息 */
+.runner-bar {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+.avatar-circle {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2ea44f 0%, #3cc85b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36rpx;
+  line-height: 80rpx;
+  text-align: center;
+}
+.runner-info {
+  flex: 1;
+  margin-left: 20rpx;
+}
+.runner-name {
+  display: block;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+.runner-status {
+  display: block;
+  font-size: 24rpx;
+  color: #2ea44f;
+  margin-top: 4rpx;
+}
+.runner-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12rpx 20rpx;
+  background: #f7f8fa;
+  border-radius: 12rpx;
+}
+.action-icon { font-size: 32rpx; }
+.action-text { font-size: 20rpx; color: #969799; margin-top: 2rpx; }
+
+/* 订单路线信息 */
+.order-info {
+  padding: 24rpx 0;
+}
+.info-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.info-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-left: 4rpx;
+}
+.info-dot.pickup { background: #2ea44f; }
+.info-dot.delivery { background: #e6860a; }
+.info-line {
+  width: 2rpx;
+  height: 32rpx;
+  background: #e0e0e0;
+  margin-left: 11rpx;
+}
+.info-content { flex: 1; }
+.info-label {
+  font-size: 22rpx;
+  color: #969799;
+  margin-right: 12rpx;
+}
+.info-addr {
+  font-size: 26rpx;
+  color: #323233;
+}
+
+/* 实时状态 */
+.status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  padding: 16rpx 0 8rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+.status-dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: #2ea44f;
+  animation: pulse 1.5s infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.status-text {
+  font-size: 22rpx;
+  color: #969799;
+}
